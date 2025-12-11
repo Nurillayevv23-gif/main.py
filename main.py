@@ -74,6 +74,19 @@ async def ai_chat(message: Message):
 
     await message.answer(answer)
 
+# AI uslubida matn javobi
+@dp.message(F.text)
+async def ai_chat2(message: Message):
+    await message.bot.send_chat_action(message.chat.id, ChatAction.TYPING)
+
+    answer = (
+        f" Siz yozdingiz: <b>{message.text}</b>\n\n"
+        f" Mening javobim:\n"
+        f"Siz bilan tanishganimdan hursandman"
+    )
+
+    await message.answer(answer)
+
 
 # Rasm va fayllarni saqlash
 @dp.message(F.photo | F.document)
